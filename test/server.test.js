@@ -1,26 +1,47 @@
 
 const test = require("node:test");
-const assert = require("node:assert");
+const assert = require("node:assert/strict");
+const app = require("../server");
+
+let server;
+let baseUrl;
+
+test.before(async () => {
+  server = app.listen(0, "127.0.0.1");
+
+  await new Promise((resolve) => {
+    server.once("listening", resolve);
+  });
+
+  const address = server.address();
+  baseUrl = `http://127.0.0.1:${address.port}`;
+});
+
+test.after(async () => {
+  await new Promise((resolve, reject) => {
+    server.close((error) => {
+      if (error) reject(error);
+      else resolve();
+    });
+  });
+});
 
 test("Application should return HTTP 200", async () => {
-  const response = await fetch("http://localhost:3000/");
+  const response = await fetch(`${baseUrl}/`);
 
-  assert.strictEqual(response.status, 200);
+  assert.equal(response.status, 200);
 
   const data = await response.json();
 
-  assert.strictEqual(
-    data.message,
-    "Node.js CI/CD Application"
-  );
+  assert.equal(data.message, "Node.js CI/CD Application");
 });
 
 test("Health endpoint should return healthy status", async () => {
-  const response = await fetch("http://localhost:3000/health");
+  const response = await fetch(`${baseUrl}/health`);
 
-  assert.strictEqual(response.status, 200);
+  assert.equal(response.status, 200);
 
   const data = await response.json();
 
-  assert.strictEqual(data.status, "healthy");
+  assert.equal(data.status, "healthy");
 });
