@@ -1,0 +1,23 @@
+
+{
+  "name": "nodejs-cicd-render",
+  "version": "1.0.0",
+  "description": "Node.js application with GitHub Actions CI/CD and Render deployment",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/devarshi002/nodejs-cicd-render.git"
+  },
+  "keywords": ["nodejs", "express", "github-actions", "cicd"],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
