@@ -45,3 +45,7 @@ test("Health endpoint should return healthy status", async () => {
 
   assert.equal(data.status, "healthy");
 });
+
+test("Intentional failure test", () => {
+  assert.equal(1, 2);
+});
